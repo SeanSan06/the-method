@@ -9,8 +9,8 @@
       "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture.",
       "resume": {
         "name": "Sarah Chen",
-        "phone": "+1 (555) 123-4567",
         "email": "sarah.chen@email.com",
+        "phone": "+1 (555) 123-4567",
         "is_us_citizen": true,
         "links": [
           {
@@ -164,6 +164,10 @@
             "end_year": 2016
           }
         ],
+        "relevant_coursework": [
+          "Distributed Systems",
+          "Database Systems"
+        ],
         "experience": [
           {
             "company": "Scale Systems Inc",
@@ -193,7 +197,7 @@
         "projects": [
           {
             "name": "Open Source Kafka Client",
-            "description": "Contributed to Kafka Go client library with 2K+ GitHub stars",
+            "description": "Contributed to Kafka Go client library with 2,000+ GitHub stars",
             "link": "https://github.com/kafka-go",
             "start_date": "2021",
             "end_date": "Present"
@@ -214,10 +218,6 @@
           "Microservices",
           "Event-driven Architecture",
           "REST APIs"
-        ],
-        "relevant_coursework": [
-          "Distributed Systems",
-          "Database Systems"
         ],
         "certifications": [
           {
@@ -255,6 +255,11 @@
             "start_year": 2014,
             "end_year": 2018
           }
+        ],
+        "relevant_coursework": [
+          "Algorithms",
+          "Database Systems",
+          "Operating Systems"
         ],
         "experience": [
           {
@@ -294,11 +299,6 @@
           "Git",
           "Linux",
           "CI/CD"
-        ],
-        "relevant_coursework": [
-          "Algorithms",
-          "Database Systems",
-          "Operating Systems"
         ]
       },
       "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
@@ -329,6 +329,11 @@
             "start_year": 2017,
             "end_year": 2021
           }
+        ],
+        "relevant_coursework": [
+          "Data Structures",
+          "Web Development",
+          "Database Systems"
         ],
         "experience": [
           {
@@ -367,11 +372,6 @@
           "SQL",
           "Docker",
           "Linux"
-        ],
-        "relevant_coursework": [
-          "Data Structures",
-          "Web Development",
-          "Database Systems"
         ]
       },
       "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
@@ -402,6 +402,10 @@
             "start_year": 2018,
             "end_year": 2022
           }
+        ],
+        "relevant_coursework": [
+          "Web Development",
+          "Database Management"
         ],
         "experience": [
           {
@@ -441,10 +445,6 @@
           "HTML",
           "CSS",
           "Git"
-        ],
-        "relevant_coursework": [
-          "Web Development",
-          "Database Management"
         ]
       },
       "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
@@ -475,6 +475,11 @@
             "start_year": 2019,
             "end_year": 2023
           }
+        ],
+        "relevant_coursework": [
+          "Web Design",
+          "Interactive Media",
+          "User Experience Design"
         ],
         "experience": [
           {
@@ -523,11 +528,6 @@
           "Webpack",
           "Responsive Design"
         ],
-        "relevant_coursework": [
-          "Web Design",
-          "Interactive Media",
-          "User Experience Design"
-        ],
         "certifications": [
           {
             "name": "React Developer Certification",
@@ -567,6 +567,10 @@
             "end_year": 2016
           }
         ],
+        "relevant_coursework": [
+          "Distributed Systems",
+          "Database Systems"
+        ],
         "experience": [
           {
             "company": "Scale Systems Inc",
@@ -596,7 +600,7 @@
         "projects": [
           {
             "name": "Open Source Kafka Client",
-            "description": "Contributed to Kafka Go client library with 2K+ GitHub stars",
+            "description": "Contributed to Kafka Go client library with 2,000+ GitHub stars",
             "link": "https://github.com/kafka-go",
             "start_date": "2021",
             "end_date": "Present"
@@ -617,10 +621,6 @@
           "Microservices",
           "Event-driven Architecture",
           "REST APIs"
-        ],
-        "relevant_coursework": [
-          "Distributed Systems",
-          "Database Systems"
         ],
         "certifications": [
           {
