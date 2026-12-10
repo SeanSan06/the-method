@@ -31,10 +31,10 @@
           {
             "school": "University of California, Berkeley",
             "major": "B.S. Computer Science",
-            "gpa": "3.8",
+            "gpa": 3.8,
             "activities": "ACM Chapter President, Women in CS Vice President",
-            "start_year": "2016",
-            "end_year": "2020"
+            "start_year": 2016,
+            "end_year": 2020
           }
         ],
         "relevant_coursework": [
@@ -51,7 +51,7 @@
             "title": "Senior Software Engineer",
             "location": "San Francisco, CA",
             "description": "Led development of microservices architecture serving 2M+ daily active users. Reduced API response time by 40% through caching optimization. Mentored 3 junior engineers and conducted code reviews.",
-            "start_date": "June 2022",
+            "start_date": "2022-06",
             "end_date": "Present"
           },
           {
@@ -59,16 +59,16 @@
             "title": "Software Engineer",
             "location": "Palo Alto, CA",
             "description": "Built RESTful APIs using Node.js and PostgreSQL. Implemented CI/CD pipelines reducing deployment time by 60%. Collaborated with product team to ship 15+ features.",
-            "start_date": "August 2020",
-            "end_date": "May 2022"
+            "start_date": "2020-08",
+            "end_date": "2022-05"
           },
           {
             "company": "Berkeley Robotics Lab",
             "title": "Software Engineering Intern",
             "location": "Berkeley, CA",
             "description": "Developed computer vision algorithms for autonomous navigation. Created data visualization dashboard using React and D3.js.",
-            "start_date": "May 2019",
-            "end_date": "August 2019"
+            "start_date": "2019-05",
+            "end_date": "2019-08"
           }
         ],
         "projects": [
@@ -76,15 +76,15 @@
             "name": "AI Resume Optimizer",
             "description": "Full-stack web app using FastAPI, React, and OpenAI API to optimize resumes for ATS. Implements authentication, database persistence, and PDF generation. Deployed on AWS with Docker.",
             "link": "https://github.com/sarahchen/resume-optimizer",
-            "start_date": "January 2024",
+            "start_date": "2024-01",
             "end_date": "Present"
           },
           {
             "name": "Distributed Task Scheduler",
             "description": "Built a distributed task scheduling system using Python, Redis, and Celery. Handles 10K+ tasks per minute with fault tolerance and automatic retries.",
             "link": "https://github.com/sarahchen/task-scheduler",
-            "start_date": "September 2023",
-            "end_date": "December 2023"
+            "start_date": "2023-09",
+            "end_date": "2023-12"
           }
         ],
         "skills": [
@@ -110,19 +110,19 @@
           {
             "name": "AWS Certified Solutions Architect - Associate",
             "issuer": "Amazon Web Services",
-            "date": "March 2023"
+            "date": "2023-03"
           },
           {
             "name": "Certified Kubernetes Application Developer (CKAD)",
             "issuer": "Cloud Native Computing Foundation",
-            "date": "November 2022"
+            "date": "2022-11"
           }
         ],
         "awards": [
           {
             "name": "Hackathon Winner - Best AI Application",
             "issuer": "TechCorp Annual Hackathon",
-            "date": "October 2023"
+            "date": "2023-10"
           },
           {
             "name": "Dean's List",
@@ -142,15 +142,15 @@
       "resume": {
         "name": "Alex Kumar",
         "email": "alex.kumar@email.com",
-        "phone": "555-0101",
+        "phone": "+1 (555) 555-0101",
         "is_us_citizen": true,
         "links": [
           {
-            "type": "github",
+            "type": "GitHub",
             "url": "https://github.com/alexkumar"
           },
           {
-            "type": "linkedin",
+            "type": "LinkedIn",
             "url": "https://linkedin.com/in/alexkumar"
           }
         ],
@@ -159,9 +159,9 @@
           {
             "school": "Stanford University",
             "major": "Computer Science",
-            "gpa": "3.8",
-            "start_year": "2012",
-            "end_year": "2016"
+            "gpa": 3.8,
+            "start_year": 2012,
+            "end_year": 2016
           }
         ],
         "experience": [
@@ -170,7 +170,7 @@
             "title": "Staff Backend Engineer",
             "location": "San Francisco, CA",
             "description": "Led backend architecture for event-driven microservices using Go and Python\nDesigned and implemented Kafka-based message queues handling 1M+ events/day\nOptimized PostgreSQL queries reducing response time by 60%\nBuilt gRPC APIs for inter-service communication\nManaged Kubernetes deployments on AWS and GCP",
-            "start_date": "January 2020",
+            "start_date": "2020-01",
             "end_date": "Present"
           },
           {
@@ -178,16 +178,16 @@
             "title": "Senior Backend Engineer",
             "location": "Seattle, WA",
             "description": "Developed microservices in Python and Go for real-time data processing\nImplemented Redis caching layer reducing database load by 40%\nBuilt monitoring dashboards using Datadog for observability\nMigrated monolith to microservices architecture on Kubernetes",
-            "start_date": "June 2018",
-            "end_date": "December 2019"
+            "start_date": "2018-06",
+            "end_date": "2019-12"
           },
           {
             "company": "TechStart",
             "title": "Backend Engineer",
             "location": "Austin, TX",
             "description": "Built REST APIs using Python/Flask and PostgreSQL\nImplemented CI/CD pipelines for AWS deployments\nWorked on distributed systems using Redis for caching",
-            "start_date": "July 2016",
-            "end_date": "May 2018"
+            "start_date": "2016-07",
+            "end_date": "2018-05"
           }
         ],
         "projects": [
@@ -238,11 +238,11 @@
       "resume": {
         "name": "Maria Rodriguez",
         "email": "maria.rodriguez@email.com",
-        "phone": "555-0202",
+        "phone": "+1 (555) 555-0202",
         "is_us_citizen": true,
         "links": [
           {
-            "type": "github",
+            "type": "GitHub",
             "url": "https://github.com/mariarodriguez"
           }
         ],
@@ -251,9 +251,9 @@
           {
             "school": "UC Berkeley",
             "major": "Computer Science",
-            "gpa": "3.7",
-            "start_year": "2014",
-            "end_year": "2018"
+            "gpa": 3.7,
+            "start_year": 2014,
+            "end_year": 2018
           }
         ],
         "experience": [
@@ -262,7 +262,7 @@
             "title": "Senior Backend Engineer",
             "location": "Remote",
             "description": "Built scalable APIs using Python/Django and PostgreSQL\nDeployed microservices on Kubernetes with Helm charts\nImplemented caching strategies using Redis\nManaged AWS infrastructure (EC2, RDS, S3, Lambda)",
-            "start_date": "March 2021",
+            "start_date": "2021-03",
             "end_date": "Present"
           },
           {
@@ -270,8 +270,8 @@
             "title": "Backend Developer",
             "location": "San Jose, CA",
             "description": "Developed REST APIs in Python with PostgreSQL backend\nOptimized database queries and implemented connection pooling\nWorked with Docker containers for local development\nParticipated in agile development and code reviews",
-            "start_date": "June 2018",
-            "end_date": "February 2021"
+            "start_date": "2018-06",
+            "end_date": "2021-02"
           }
         ],
         "projects": [
@@ -312,11 +312,11 @@
       "resume": {
         "name": "David Chen",
         "email": "david.chen@email.com",
-        "phone": "555-0303",
+        "phone": "+1 (555) 555-0303",
         "is_us_citizen": false,
         "links": [
           {
-            "type": "linkedin",
+            "type": "LinkedIn",
             "url": "https://linkedin.com/in/davidchen"
           }
         ],
@@ -325,9 +325,9 @@
           {
             "school": "University of Washington",
             "major": "Computer Science",
-            "gpa": "3.5",
-            "start_year": "2017",
-            "end_year": "2021"
+            "gpa": 3.5,
+            "start_year": 2017,
+            "end_year": 2021
           }
         ],
         "experience": [
@@ -336,7 +336,7 @@
             "title": "Backend Engineer",
             "location": "Seattle, WA",
             "description": "Developed backend services using Python and Flask\nWorked with PostgreSQL for data persistence\nDeployed applications on AWS EC2 and RDS\nWrote unit tests and participated in code reviews",
-            "start_date": "August 2021",
+            "start_date": "2021-08",
             "end_date": "Present"
           },
           {
@@ -344,8 +344,8 @@
             "title": "Software Engineering Intern",
             "location": "Redmond, WA",
             "description": "Built internal tools using Python\nLearned about REST API design and implementation\nWorked with SQL databases",
-            "start_date": "June 2020",
-            "end_date": "August 2020"
+            "start_date": "2020-06",
+            "end_date": "2020-08"
           }
         ],
         "projects": [
@@ -385,11 +385,11 @@
       "resume": {
         "name": "Jessica Park",
         "email": "jessica.park@email.com",
-        "phone": "555-0404",
+        "phone": "+1 (555) 555-0404",
         "is_us_citizen": true,
         "links": [
           {
-            "type": "portfolio",
+            "type": "Portfolio",
             "url": "https://jessicapark.dev"
           }
         ],
@@ -398,9 +398,9 @@
           {
             "school": "Arizona State University",
             "major": "Information Systems",
-            "gpa": "3.4",
-            "start_year": "2018",
-            "end_year": "2022"
+            "gpa": 3.4,
+            "start_year": 2018,
+            "end_year": 2022
           }
         ],
         "experience": [
@@ -409,7 +409,7 @@
             "title": "Full-Stack Developer",
             "location": "Phoenix, AZ",
             "description": "Built web applications using Node.js and MongoDB\nDeveloped REST APIs for client projects\nImplemented authentication and authorization systems\nWorked with React for frontend development",
-            "start_date": "June 2022",
+            "start_date": "2022-06",
             "end_date": "Present"
           },
           {
@@ -458,11 +458,11 @@
       "resume": {
         "name": "Emily Thompson",
         "email": "emily.thompson@email.com",
-        "phone": "555-0505",
+        "phone": "+1 (555) 555-0505",
         "is_us_citizen": true,
         "links": [
           {
-            "type": "portfolio",
+            "type": "Portfolio",
             "url": "https://emilythompson.design"
           }
         ],
@@ -471,9 +471,9 @@
           {
             "school": "New York University",
             "major": "Digital Media",
-            "gpa": "3.6",
-            "start_year": "2019",
-            "end_year": "2023"
+            "gpa": 3.6,
+            "start_year": 2019,
+            "end_year": 2023
           }
         ],
         "experience": [
@@ -482,7 +482,7 @@
             "title": "Frontend Developer",
             "location": "New York, NY",
             "description": "Built responsive web interfaces using React and TypeScript\nImplemented component libraries with Storybook\nWorked with designers to create pixel-perfect UIs\nOptimized frontend performance and accessibility",
-            "start_date": "July 2023",
+            "start_date": "2023-07",
             "end_date": "Present"
           },
           {
@@ -490,8 +490,8 @@
             "title": "Junior Frontend Developer",
             "location": "Brooklyn, NY",
             "description": "Created landing pages using HTML, CSS, and JavaScript\nIntegrated with WordPress CMS\nImplemented Google Analytics tracking",
-            "start_date": "January 2023",
-            "end_date": "June 2023"
+            "start_date": "2023-01",
+            "end_date": "2023-06"
           }
         ],
         "projects": [
@@ -545,15 +545,15 @@
       "resume": {
         "name": "Alex Kumar",
         "email": "alex.kumar@email.com",
-        "phone": "555-0101",
+        "phone": "+1 (555) 555-0101",
         "is_us_citizen": true,
         "links": [
           {
-            "type": "github",
+            "type": "GitHub",
             "url": "https://github.com/alexkumar"
           },
           {
-            "type": "linkedin",
+            "type": "LinkedIn",
             "url": "https://linkedin.com/in/alexkumar"
           }
         ],
@@ -562,9 +562,9 @@
           {
             "school": "Stanford University",
             "major": "Computer Science",
-            "gpa": "3.8",
-            "start_year": "2012",
-            "end_year": "2016"
+            "gpa": 3.8,
+            "start_year": 2012,
+            "end_year": 2016
           }
         ],
         "experience": [
@@ -573,7 +573,7 @@
             "title": "Staff Backend Engineer",
             "location": "San Francisco, CA",
             "description": "Led backend architecture for event-driven microservices using Go and Python\nDesigned and implemented Kafka-based message queues handling 1M+ events/day\nOptimized PostgreSQL queries reducing response time by 60%\nBuilt gRPC APIs for inter-service communication\nManaged Kubernetes deployments on AWS and GCP",
-            "start_date": "January 2020",
+            "start_date": "2020-01",
             "end_date": "Present"
           },
           {
@@ -581,16 +581,16 @@
             "title": "Senior Backend Engineer",
             "location": "Seattle, WA",
             "description": "Developed microservices in Python and Go for real-time data processing\nImplemented Redis caching layer reducing database load by 40%\nBuilt monitoring dashboards using Datadog for observability\nMigrated monolith to microservices architecture on Kubernetes",
-            "start_date": "June 2018",
-            "end_date": "December 2019"
+            "start_date": "2018-06",
+            "end_date": "2019-12"
           },
           {
             "company": "TechStart",
             "title": "Backend Engineer",
             "location": "Austin, TX",
             "description": "Built REST APIs using Python/Flask and PostgreSQL\nImplemented CI/CD pipelines for AWS deployments\nWorked on distributed systems using Redis for caching",
-            "start_date": "July 2016",
-            "end_date": "May 2018"
+            "start_date": "2016-07",
+            "end_date": "2018-05"
           }
         ],
         "projects": [
