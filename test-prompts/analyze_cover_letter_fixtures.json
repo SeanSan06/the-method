@@ -1,5 +1,5 @@
 {
-  "description": "Manual fixture set for resume/job analysis and cover-letter prompt testing. Use analyze_tests for scoring/reasoning checks and cover_letter_tests for generation-input checks; extend by adding new objects with stable ids.",
+  "description": "Manual fixture set for resume/job analysis and cover-letter prompt testing. Use analyze_tests for scoring/reasoning checks and cover_letter_tests for generation-input checks; extend by adding new objects with stable ids. Run `python test-prompts/validate_fixtures.py` to check required keys, enum values, and score-range sanity before committing.",
   "version": 1,
   "scoring_notes": "Expected ranges assume a representative job-skill set extracted from the canonical job description. Skill extraction is LLM-based and therefore non-deterministic, so ranges include a small tolerance.",
   "analyze_tests": [
@@ -7,7 +7,7 @@
       "id": "sarah_chen",
       "match_label": "LOW MATCH",
       "expected_score_min": 33,
-      "expected_score_max": 41,
+      "expected_score_max": 39,
       "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture.",
       "resume": {
         "name": "Sarah Chen",
