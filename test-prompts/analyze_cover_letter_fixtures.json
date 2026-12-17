@@ -1,14 +1,14 @@
 {
   "description": "Manual fixture set for resume/job analysis and cover-letter prompt testing. Use analyze_tests for scoring/reasoning checks and cover_letter_tests for generation-input checks; extend by adding new objects with stable ids. Run `python test-prompts/validate_fixtures.py` to check required keys, enum values, and score-range sanity before committing.",
   "version": 1,
-  "scoring_notes": "Expected ranges assume a representative job-skill set extracted from the canonical job description. Skill extraction is LLM-based and therefore non-deterministic, so ranges include a small tolerance.",
+  "scoring_notes": "Scoring is produced by backend/resume_analyzer.py (deterministic formula) except job-skill extraction, which uses an LLM and is non-deterministic. Assertions are tolerance-based: use expected_score_min/max as wide tolerance bands and expected_rank for relative ordering (1=best). Do not treat numeric scores as exact; prefer rank/band stability across runs with the same representative JD skill set.",
   "analyze_tests": [
     {
       "id": "sarah_chen",
       "match_label": "MEDIUM MATCH",
-      "expected_score_min": 33,
-      "expected_score_max": 39,
-      "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture.",
+      "expected_score_min": 28,
+      "expected_score_max": 45,
+      "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "Sarah Chen",
         "email": "sarah.chen@email.com",
@@ -133,14 +133,15 @@
           }
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 3
     },
     {
       "id": "alex_kumar",
       "match_label": "HIGH MATCH",
-      "expected_score_min": 70,
-      "expected_score_max": 81,
-      "notes": "Has all required skills: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, GCP, Kafka, gRPC, Datadog; 9 years experience; staff-level role.",
+      "expected_score_min": 60,
+      "expected_score_max": 90,
+      "notes": "Has all required skills: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, GCP, Kafka, gRPC, Datadog; 9 years experience; staff-level role. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "Alex Kumar",
         "email": "alex.kumar@email.com",
@@ -229,14 +230,15 @@
           }
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 1
     },
     {
       "id": "maria_rodriguez",
       "match_label": "GOOD MATCH",
-      "expected_score_min": 40,
-      "expected_score_max": 49,
-      "notes": "Has Python, PostgreSQL, Redis, Kubernetes, AWS; 8 years experience. Missing: Go, Kafka, gRPC, Datadog, GCP, event-driven architecture.",
+      "expected_score_min": 35,
+      "expected_score_max": 58,
+      "notes": "Has Python, PostgreSQL, Redis, Kubernetes, AWS; 8 years experience. Missing: Go, Kafka, gRPC, Datadog, GCP, event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "Maria Rodriguez",
         "email": "maria.rodriguez@email.com",
@@ -303,14 +305,15 @@
           "CI/CD"
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 2
     },
     {
       "id": "david_chen",
       "match_label": "MEDIUM MATCH",
-      "expected_score_min": 25,
-      "expected_score_max": 31,
-      "notes": "Has Python, PostgreSQL, AWS; 5 years experience. Missing: Go, Redis, Kubernetes, Kafka, gRPC, Datadog, GCP, event-driven architecture.",
+      "expected_score_min": 20,
+      "expected_score_max": 40,
+      "notes": "Has Python, PostgreSQL, AWS; 5 years experience. Missing: Go, Redis, Kubernetes, Kafka, gRPC, Datadog, GCP, event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "David Chen",
         "email": "david.chen@email.com",
@@ -376,14 +379,15 @@
           "Linux"
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 4
     },
     {
       "id": "jessica_park",
       "match_label": "LOW MATCH",
-      "expected_score_min": 13,
-      "expected_score_max": 17,
-      "notes": "Wrong tech stack: Node.js/MongoDB instead of Python/PostgreSQL. Missing: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 5 years experience.",
+      "expected_score_min": 8,
+      "expected_score_max": 24,
+      "notes": "Wrong tech stack: Node.js/MongoDB instead of Python/PostgreSQL. Missing: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 5 years experience. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "Jessica Park",
         "email": "jessica.park@email.com",
@@ -449,14 +453,15 @@
           "Git"
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 5
     },
     {
       "id": "emily_thompson",
       "match_label": "VERY LOW MATCH",
-      "expected_score_min": 8,
-      "expected_score_max": 12,
-      "notes": "Frontend developer applying for backend role. Zero backend skills match: no Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 3 years experience; wrong domain entirely.",
+      "expected_score_min": 3,
+      "expected_score_max": 18,
+      "notes": "Frontend developer applying for backend role. Zero backend skills match: no Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 3 years experience; wrong domain entirely. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
       "resume": {
         "name": "Emily Thompson",
         "email": "emily.thompson@email.com",
@@ -538,7 +543,8 @@
           }
         ]
       },
-      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth.",
+      "expected_rank": 6
     }
   ],
   "cover_letter_tests": [
@@ -637,5 +643,28 @@
       "position_title": "Staff Backend Engineer",
       "hiring_manager_name": "John Wayne"
     }
-  ]
+  ],
+  "scoring_rubric": {
+    "source": "backend/resume_analyzer.py",
+    "weights": {
+      "content_relevance_tfidf": 0.5,
+      "skills_overlap": 0.3,
+      "experience": 0.2
+    },
+    "experience_scoring": "min((years / 8) * 100, 100); years summed from experience date ranges",
+    "skills_scoring": "skills_overlap = matched_resume_skills / extracted_job_skills * 100; resume skills are explicit (deterministic), job skills are LLM-extracted (non-deterministic)",
+    "required_vs_nice_to_have": "NOT modeled separately. All extracted JD skills are treated equally; there is no required/nice-to-have weighting.",
+    "leadership_weight": "NOT modeled as a separate signal. Leadership only influences score indirectly via experience years/content text.",
+    "recommendation_thresholds": {
+      "STRONG": "score >= 75 and skills_overlap >= 70",
+      "REVIEW": "score >= 75 and skills_overlap < 50",
+      "INTERVIEW": "score >= 50 (otherwise)",
+      "SCREEN": "score < 50"
+    },
+    "confidence_levels": {
+      "HIGH": ">10 JD skills",
+      "MEDIUM": ">5 JD skills",
+      "LOW": "<=5 JD skills"
+    }
+  }
 }

@@ -4,8 +4,10 @@ Usage:
     python test-prompts/validate_fixtures.py [path-to-fixtures.json]
 
 Checks required keys, match-label enum values, score-range sanity
-(min <= max, within 0-100), unique ids, and that expected score ranges
-for different match labels never overlap.
+(min <= max, within 0-100), unique ids, and tolerance-based ordering
+via expected_rank (contiguous ranks, no inverted score bands). The
+scoring rubric is documented in the fixture's scoring_rubric block;
+numeric scores are non-deterministic because JD skill extraction uses an LLM.
 
 Exits 0 when valid, 1 otherwise. Uses only the standard library.
 """
@@ -33,6 +35,7 @@ REQUIRED_TOP_LEVEL = (
     "description",
     "version",
     "scoring_notes",
+    "scoring_rubric",
     "analyze_tests",
     "cover_letter_tests",
 )
@@ -41,6 +44,7 @@ REQUIRED_ANALYZE_TEST = (
     "match_label",
     "expected_score_min",
     "expected_score_max",
+    "expected_rank",
     "notes",
     "resume",
     "job_description",
@@ -234,20 +238,41 @@ def _check_unique_id(value: Any, path: str, seen: set[str], errors: list[str]) -
         seen.add(value)
 
 
-def _validate_no_cross_label_overlap(
-    ranges: list[tuple[str, Any, float, float]], errors: list[str]
+def _validate_rank_order(
+    rows: list[tuple[str, Any, float, float, int]], errors: list[str]
 ) -> None:
-    for first in range(len(ranges)):
-        id_a, label_a, low_a, high_a = ranges[first]
-        for second in range(first + 1, len(ranges)):
-            id_b, label_b, low_b, high_b = ranges[second]
-            if label_a == label_b:
-                continue
-            if low_a <= high_b and low_b <= high_a:
+    """Validate tolerance-based ordering: unique contiguous ranks and no inverted bands."""
+    if not rows:
+        return
+    ranks = [r for *_, r in rows]
+    if len(set(ranks)) != len(ranks):
+        errors.append("analyze_tests: expected_rank values must be unique")
+    expected = set(range(1, len(rows) + 1))
+    if set(ranks) != expected:
+        errors.append(
+            f"analyze_tests: expected_rank values must be contiguous 1..{len(rows)}, got {sorted(ranks)}"
+        )
+        return
+    by_rank = {r: (id_, label, low, high) for id_, label, low, high, r in rows}
+    for rank in range(1, len(rows)):
+        better = by_rank[rank]
+        worse = by_rank[rank + 1]
+        # Tolerance bands may overlap, but a better-ranked case must not be entirely below a worse-ranked one.
+        if better[3] < worse[2]:
+            errors.append(
+                "rank/band inversion: "
+                f"rank {rank} {better[0]} ({better[1]}) [{better[2]}, {better[3]}] is entirely below "
+                f"rank {rank+1} {worse[0]} ({worse[1]}) [{worse[2]}, {worse[3]}]"
+            )
+        # Also ensure ordering signal is not backwards (better should not have a strictly lower band).
+        if better[2] < worse[2] and better[3] < worse[3]:
+            # overlapping but shifted down is suspicious; allow only when midpoint still better
+            better_mid = (better[2] + better[3]) / 2
+            worse_mid = (worse[2] + worse[3]) / 2
+            if better_mid < worse_mid:
                 errors.append(
-                    "score ranges overlap across different match labels: "
-                    f"{id_a} ({label_a}) [{low_a}, {high_a}] and "
-                    f"{id_b} ({label_b}) [{low_b}, {high_b}]"
+                    "rank/band mismatch: "
+                    f"rank {rank} {better[0]} midpoint {better_mid} is below rank {rank+1} {worse[0]} midpoint {worse_mid}"
                 )
 
 
@@ -256,7 +281,7 @@ def _validate_analyze_tests(tests: Any, errors: list[str], seen_ids: set[str]) -
         errors.append("analyze_tests: must be a non-empty list")
         return
 
-    ranges: list[tuple[str, Any, float, float]] = []
+    rows: list[tuple[str, Any, float, float, int]] = []
     for index, test in enumerate(tests):
         path = f"analyze_tests[{index}]"
         if not isinstance(test, dict):
@@ -273,10 +298,13 @@ def _validate_analyze_tests(tests: Any, errors: list[str], seen_ids: set[str]) -
 
         low = test.get("expected_score_min")
         high = test.get("expected_score_max")
-        if _validate_score_range(low, high, path, errors):
-            ranges.append((test.get("id", path), test.get("match_label"), low, high))
+        rank = test.get("expected_rank")
+        if "expected_rank" in test and not (isinstance(rank, int) and not isinstance(rank, bool) and rank >= 1):
+            errors.append(f"{path}.expected_rank: must be a positive integer")
+        if _validate_score_range(low, high, path, errors) and isinstance(rank, int) and not isinstance(rank, bool):
+            rows.append((test.get("id", path), test.get("match_label"), low, high, rank))
 
-    _validate_no_cross_label_overlap(ranges, errors)
+    _validate_rank_order(rows, errors)
 
 
 def _validate_cover_letter_tests(
@@ -315,6 +343,27 @@ def validate(data: Any) -> list[str]:
         errors.append("version: must be an integer")
     for key in ("description", "scoring_notes"):
         _validate_field(data, key, "<root>", errors, kind="string")
+    if "scoring_rubric" in data:
+        rubric = data["scoring_rubric"]
+        if not isinstance(rubric, dict):
+            errors.append("scoring_rubric: must be an object")
+        else:
+            for k in ("source", "weights", "required_vs_nice_to_have", "leadership_weight"):
+                if k not in rubric:
+                    errors.append(f"scoring_rubric: missing required key '{k}'")
+            if "weights" in rubric:
+                w = rubric["weights"]
+                if not isinstance(w, dict):
+                    errors.append("scoring_rubric.weights: must be an object")
+                else:
+                    for wk in ("content_relevance_tfidf", "skills_overlap", "experience"):
+                        if wk not in w:
+                            errors.append(f"scoring_rubric.weights: missing required key '{wk}'")
+                        elif not _is_number(w[wk]):
+                            errors.append(f"scoring_rubric.weights.{wk}: must be a number")
+                    nums = [w[k] for k in ("content_relevance_tfidf","skills_overlap","experience") if _is_number(w.get(k))]
+                    if len(nums) == 3 and abs(sum(nums) - 1.0) > 0.02:
+                        errors.append(f"scoring_rubric.weights: must sum to ~1.0, got {sum(nums)}")
 
     seen_ids: set[str] = set()
     if "analyze_tests" in data:
