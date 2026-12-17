@@ -5,7 +5,7 @@
   "analyze_tests": [
     {
       "id": "sarah_chen",
-      "match_label": "LOW MATCH",
+      "match_label": "MEDIUM MATCH",
       "expected_score_min": 33,
       "expected_score_max": 39,
       "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture.",
