@@ -8,7 +8,7 @@
       "match_label": "MEDIUM MATCH",
       "expected_score_min": 28,
       "expected_score_max": 45,
-      "notes": "Full-stack engineer with JavaScript/Node.js focus; missing Go, Kafka, gRPC, Datadog, and event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected MEDIUM (rank 3, band 28-45). Matches: Python, Redis, Kubernetes, AWS, system design/scale signals, ~6 yrs experience. Gaps lowering score: missing Go, Kafka, gRPC, Datadog/Prometheus, event-driven architecture, and GCP; no explicit distributed-systems/platform ownership or Staff-level leadership evidence (JD: lead platform/drive technical decisions). Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "Sarah Chen",
         "email": "sarah.chen@email.com",
@@ -141,7 +141,7 @@
       "match_label": "HIGH MATCH",
       "expected_score_min": 60,
       "expected_score_max": 90,
-      "notes": "Has all required skills: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, GCP, Kafka, gRPC, Datadog; 9 years experience; staff-level role. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected HIGH (rank 1, band 60-90). Strong direct matches: Python, Go, PostgreSQL, Redis, Kubernetes, AWS/GCP, Kafka, gRPC, Prometheus/Datadog, event-driven microservices, 8 yrs experience, and explicit technical leadership/mentoring/project ownership. Only minor gaps vs JD. Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "Alex Kumar",
         "email": "alex.kumar@email.com",
@@ -238,7 +238,7 @@
       "match_label": "GOOD MATCH",
       "expected_score_min": 35,
       "expected_score_max": 58,
-      "notes": "Has Python, PostgreSQL, Redis, Kubernetes, AWS; 8 years experience. Missing: Go, Kafka, gRPC, Datadog, GCP, event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected GOOD (rank 2, band 35-58). Matches: Python, Kubernetes, AWS, CI/CD/infra automation, 7 yrs experience, team lead/mentoring. Gaps: missing Go, PostgreSQL (uses MySQL/MongoDB), Redis, Kafka, gRPC, Datadog/Prometheus, and explicit event-driven architecture; experience is DevOps/platform-ops oriented rather than backend distributed-systems design/ownership. Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "Maria Rodriguez",
         "email": "maria.rodriguez@email.com",
@@ -313,7 +313,7 @@
       "match_label": "MEDIUM MATCH",
       "expected_score_min": 20,
       "expected_score_max": 40,
-      "notes": "Has Python, PostgreSQL, AWS; 5 years experience. Missing: Go, Redis, Kubernetes, Kafka, gRPC, Datadog, GCP, event-driven architecture. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected MEDIUM (rank 4, band 20-40). Matches: Go, PostgreSQL, Redis, gRPC, distributed microservices, ~4 yrs experience. Gaps: missing Python, Kubernetes, AWS/GCP cloud infra, Kafka, event-driven architecture, and observability (Datadog/Prometheus); limited leadership/mentoring evidence and below JD's 5+ years. Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "David Chen",
         "email": "david.chen@email.com",
@@ -387,7 +387,7 @@
       "match_label": "LOW MATCH",
       "expected_score_min": 8,
       "expected_score_max": 24,
-      "notes": "Wrong tech stack: Node.js/MongoDB instead of Python/PostgreSQL. Missing: Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 5 years experience. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected LOW (rank 5, band 8-24). Matches: Python (partial), SQL exposure, ~2 yrs actual professional experience by dates (2023-07 to 2024-12/2025). Gaps: missing Go, PostgreSQL/Redis depth, Kubernetes, AWS/GCP, Kafka, gRPC, event-driven/distributed systems, observability, and leadership. NOTE: resume claims '5 years of experience' but dates support ~2 yrs; scoring uses dates/content signals, so this inflates self-report but not computed experience. Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "Jessica Park",
         "email": "jessica.park@email.com",
@@ -461,7 +461,7 @@
       "match_label": "VERY LOW MATCH",
       "expected_score_min": 3,
       "expected_score_max": 18,
-      "notes": "Frontend developer applying for backend role. Zero backend skills match: no Python, Go, PostgreSQL, Redis, Kubernetes, AWS, Kafka, gRPC, Datadog, event-driven architecture. 3 years experience; wrong domain entirely. (Tolerance band/rank; JD skill extraction is non-deterministic.)",
+      "notes": "Expected VERY LOW (rank 6, band 3-18). Matches: minimal (generic software engineering only); ~4 yrs experience but in unrelated frontend/mobile domain. Gaps: missing Python, Go, PostgreSQL, Redis, Kubernetes, AWS/GCP, Kafka, gRPC, event-driven/distributed systems, observability, and backend/platform leadership. Role/skill domain mismatch is the primary reason for low score. Tolerance band/rank; JD skill extraction is non-deterministic.",
       "resume": {
         "name": "Emily Thompson",
         "email": "emily.thompson@email.com",
