@@ -1,0 +1,598 @@
+{
+  "schema_version": 2,
+  "kind": "resume_job_analyze_cases",
+  "description": "Manual fixture cases for resume/job analysis scoring. Each case has id/input/expected/rationale and is validated by test-prompts/validate_fixtures.py.",
+  "scoring_notes": "Scoring is produced by backend/resume_analyzer.py (deterministic formula) except job-skill extraction, which uses an LLM and is non-deterministic. Assertions are tolerance-based: use expected_score_min/max as wide tolerance bands and expected_rank for relative ordering (1=best). Do not treat numeric scores as exact; prefer rank/band stability across runs with the same representative JD skill set.",
+  "scoring_rubric": {
+    "source": "backend/resume_analyzer.py",
+    "weights": {
+      "content_relevance_tfidf": 0.5,
+      "skills_overlap": 0.3,
+      "experience": 0.2
+    },
+    "experience_scoring": "min((years / 8) * 100, 100); years summed from experience date ranges",
+    "skills_scoring": "skills_overlap = matched_resume_skills / extracted_job_skills * 100; resume skills are explicit (deterministic), job skills are LLM-extracted (non-deterministic)",
+    "required_vs_nice_to_have": "NOT modeled separately. All extracted JD skills are treated equally; there is no required/nice-to-have weighting.",
+    "leadership_weight": "NOT modeled as a separate signal. Leadership only influences score indirectly via experience years/content text.",
+    "recommendation_thresholds": {
+      "STRONG": "score >= 75 and skills_overlap >= 70",
+      "REVIEW": "score >= 75 and skills_overlap < 50",
+      "INTERVIEW": "score >= 50 (otherwise)",
+      "SCREEN": "score < 50"
+    },
+    "confidence_levels": {
+      "HIGH": ">10 JD skills",
+      "MEDIUM": ">5 JD skills",
+      "LOW": "<=5 JD skills"
+    }
+  },
+  "cases": [
+    {
+      "id": "sarah_chen",
+      "input": {
+        "resume": {
+          "name": "Sarah Chen",
+          "email": "sarah.chen@email.com",
+          "phone": "+1 (555) 123-4567",
+          "is_us_citizen": true,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://linkedin.com/in/sarahchen"
+            },
+            {
+              "type": "GitHub",
+              "url": "https://github.com/sarahchen"
+            },
+            {
+              "type": "Portfolio",
+              "url": "https://sarahchen.dev"
+            }
+          ],
+          "about_section": "Full-stack software engineer with 6 years of experience building scalable web applications. Passionate about clean code, system design, and mentoring junior developers.",
+          "education": [
+            {
+              "school": "University of California, Berkeley",
+              "major": "B.S. Computer Science",
+              "gpa": 3.8,
+              "activities": "ACM Chapter President, Women in CS Vice President",
+              "start_year": 2016,
+              "end_year": 2020
+            }
+          ],
+          "relevant_coursework": [
+            "Data Structures and Algorithms",
+            "Operating Systems",
+            "Computer Networks",
+            "Database Systems",
+            "Machine Learning",
+            "Software Engineering"
+          ],
+          "experience": [
+            {
+              "company": "TechCorp Inc.",
+              "title": "Senior Software Engineer",
+              "location": "San Francisco, CA",
+              "description": "Led development of microservices architecture serving 2M+ daily active users. Reduced API response time by 40% through caching optimization. Mentored 3 junior engineers and conducted code reviews.",
+              "start_date": "2022-06",
+              "end_date": "Present"
+            },
+            {
+              "company": "StartupXYZ",
+              "title": "Software Engineer",
+              "location": "Palo Alto, CA",
+              "description": "Built RESTful APIs using Node.js and PostgreSQL. Implemented CI/CD pipelines reducing deployment time by 60%. Collaborated with product team to ship 15+ features.",
+              "start_date": "2020-08",
+              "end_date": "2022-05"
+            },
+            {
+              "company": "Berkeley Robotics Lab",
+              "title": "Software Engineering Intern",
+              "location": "Berkeley, CA",
+              "description": "Developed computer vision algorithms for autonomous navigation. Created data visualization dashboard using React and D3.js.",
+              "start_date": "2019-05",
+              "end_date": "2019-08"
+            }
+          ],
+          "projects": [
+            {
+              "name": "AI Resume Optimizer",
+              "description": "Full-stack web app using FastAPI, React, and OpenAI API to optimize resumes for ATS. Implements authentication, database persistence, and PDF generation. Deployed on AWS with Docker.",
+              "link": "https://github.com/sarahchen/resume-optimizer",
+              "start_date": "2024-01",
+              "end_date": "Present"
+            },
+            {
+              "name": "Distributed Task Scheduler",
+              "description": "Built a distributed task scheduling system using Python, Redis, and Celery. Handles 10K+ tasks per minute with fault tolerance and automatic retries.",
+              "link": "https://github.com/sarahchen/task-scheduler",
+              "start_date": "2023-09",
+              "end_date": "2023-12"
+            }
+          ],
+          "skills": [
+            "Python",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "Node.js",
+            "FastAPI",
+            "Celery",
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Docker",
+            "Kubernetes",
+            "AWS",
+            "Git",
+            "REST APIs",
+            "System Design",
+            "Agile/Scrum"
+          ],
+          "certifications": [
+            {
+              "name": "AWS Certified Solutions Architect - Associate",
+              "issuer": "Amazon Web Services",
+              "date": "2023-03"
+            },
+            {
+              "name": "Certified Kubernetes Application Developer (CKAD)",
+              "issuer": "Cloud Native Computing Foundation",
+              "date": "2022-11"
+            }
+          ],
+          "awards": [
+            {
+              "name": "Hackathon Winner - Best AI Application",
+              "issuer": "TechCorp Annual Hackathon",
+              "date": "2023-10"
+            },
+            {
+              "name": "Dean's List",
+              "issuer": "UC Berkeley College of Engineering",
+              "date": "2018-2020"
+            }
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "MEDIUM MATCH",
+        "score_min": 28,
+        "score_max": 45,
+        "rank": 3
+      },
+      "rationale": "Expected MEDIUM (rank 3, band 28-45). Matches: Python, Redis, Kubernetes, AWS, system design/scale signals, ~6 yrs experience. Gaps lowering score: missing Go, Kafka, gRPC, Datadog/Prometheus, event-driven architecture, and GCP; no explicit distributed-systems/platform ownership or Staff-level leadership evidence (JD: lead platform/drive technical decisions). Tolerance band/rank; JD skill extraction is non-deterministic."
+    },
+    {
+      "id": "alex_kumar",
+      "input": {
+        "resume": {
+          "name": "Alex Kumar",
+          "email": "alex.kumar@email.com",
+          "phone": "+1 (555) 555-0101",
+          "is_us_citizen": true,
+          "links": [
+            {
+              "type": "GitHub",
+              "url": "https://github.com/alexkumar"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://linkedin.com/in/alexkumar"
+            }
+          ],
+          "about_section": "Staff Backend Engineer with 9 years of experience building distributed systems and event-driven architectures.",
+          "education": [
+            {
+              "school": "Stanford University",
+              "major": "Computer Science",
+              "gpa": 3.8,
+              "start_year": 2012,
+              "end_year": 2016
+            }
+          ],
+          "relevant_coursework": [
+            "Distributed Systems",
+            "Database Systems"
+          ],
+          "experience": [
+            {
+              "company": "Scale Systems Inc",
+              "title": "Staff Backend Engineer",
+              "location": "San Francisco, CA",
+              "description": "Led backend architecture for event-driven microservices using Go and Python\nDesigned and implemented Kafka-based message queues handling 1M+ events/day\nOptimized PostgreSQL queries reducing response time by 60%\nBuilt gRPC APIs for inter-service communication\nManaged Kubernetes deployments on AWS and GCP",
+              "start_date": "2020-01",
+              "end_date": "Present"
+            },
+            {
+              "company": "DataFlow Corp",
+              "title": "Senior Backend Engineer",
+              "location": "Seattle, WA",
+              "description": "Developed microservices in Python and Go for real-time data processing\nImplemented Redis caching layer reducing database load by 40%\nBuilt monitoring dashboards using Datadog for observability\nMigrated monolith to microservices architecture on Kubernetes",
+              "start_date": "2018-06",
+              "end_date": "2019-12"
+            },
+            {
+              "company": "TechStart",
+              "title": "Backend Engineer",
+              "location": "Austin, TX",
+              "description": "Built REST APIs using Python/Flask and PostgreSQL\nImplemented CI/CD pipelines for AWS deployments\nWorked on distributed systems using Redis for caching",
+              "start_date": "2016-07",
+              "end_date": "2018-05"
+            }
+          ],
+          "projects": [
+            {
+              "name": "Open Source Kafka Client",
+              "description": "Contributed to Kafka Go client library with 2,000+ GitHub stars",
+              "link": "https://github.com/kafka-go",
+              "start_date": "2021",
+              "end_date": "Present"
+            }
+          ],
+          "skills": [
+            "Python",
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "Kubernetes",
+            "AWS",
+            "GCP",
+            "Kafka",
+            "gRPC",
+            "Datadog",
+            "Docker",
+            "Microservices",
+            "Event-driven Architecture",
+            "REST APIs"
+          ],
+          "certifications": [
+            {
+              "name": "AWS Solutions Architect",
+              "issuer": "Amazon",
+              "date": "2020"
+            }
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "HIGH MATCH",
+        "score_min": 60,
+        "score_max": 90,
+        "rank": 1
+      },
+      "rationale": "Expected HIGH (rank 1, band 60-90). Strong direct matches: Python, Go, PostgreSQL, Redis, Kubernetes, AWS/GCP, Kafka, gRPC, Prometheus/Datadog, event-driven microservices, 8 yrs experience, and explicit technical leadership/mentoring/project ownership. Only minor gaps vs JD. Tolerance band/rank; JD skill extraction is non-deterministic."
+    },
+    {
+      "id": "maria_rodriguez",
+      "input": {
+        "resume": {
+          "name": "Maria Rodriguez",
+          "email": "maria.rodriguez@email.com",
+          "phone": "+1 (555) 555-0202",
+          "is_us_citizen": true,
+          "links": [
+            {
+              "type": "GitHub",
+              "url": "https://github.com/mariarodriguez"
+            }
+          ],
+          "about_section": "Backend Engineer with 8 years of experience in Python and cloud infrastructure.",
+          "education": [
+            {
+              "school": "UC Berkeley",
+              "major": "Computer Science",
+              "gpa": 3.7,
+              "start_year": 2014,
+              "end_year": 2018
+            }
+          ],
+          "relevant_coursework": [
+            "Algorithms",
+            "Database Systems",
+            "Operating Systems"
+          ],
+          "experience": [
+            {
+              "company": "CloudTech Solutions",
+              "title": "Senior Backend Engineer",
+              "location": "Remote",
+              "description": "Built scalable APIs using Python/Django and PostgreSQL\nDeployed microservices on Kubernetes with Helm charts\nImplemented caching strategies using Redis\nManaged AWS infrastructure (EC2, RDS, S3, Lambda)",
+              "start_date": "2021-03",
+              "end_date": "Present"
+            },
+            {
+              "company": "WebApp Inc",
+              "title": "Backend Developer",
+              "location": "San Jose, CA",
+              "description": "Developed REST APIs in Python with PostgreSQL backend\nOptimized database queries and implemented connection pooling\nWorked with Docker containers for local development\nParticipated in agile development and code reviews",
+              "start_date": "2018-06",
+              "end_date": "2021-02"
+            }
+          ],
+          "projects": [
+            {
+              "name": "E-commerce Platform",
+              "description": "Built scalable backend using Python, PostgreSQL, and Redis for session management",
+              "start_date": "2022",
+              "end_date": "2023"
+            }
+          ],
+          "skills": [
+            "Python",
+            "PostgreSQL",
+            "Redis",
+            "Kubernetes",
+            "AWS",
+            "Docker",
+            "Django",
+            "REST APIs",
+            "Git",
+            "Linux",
+            "CI/CD"
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "GOOD MATCH",
+        "score_min": 35,
+        "score_max": 58,
+        "rank": 2
+      },
+      "rationale": "Expected GOOD (rank 2, band 35-58). Matches: Python, Kubernetes, AWS, CI/CD/infra automation, 7 yrs experience, team lead/mentoring. Gaps: missing Go, PostgreSQL (uses MySQL/MongoDB), Redis, Kafka, gRPC, Datadog/Prometheus, and explicit event-driven architecture; experience is DevOps/platform-ops oriented rather than backend distributed-systems design/ownership. Tolerance band/rank; JD skill extraction is non-deterministic."
+    },
+    {
+      "id": "david_chen",
+      "input": {
+        "resume": {
+          "name": "David Chen",
+          "email": "david.chen@email.com",
+          "phone": "+1 (555) 555-0303",
+          "is_us_citizen": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://linkedin.com/in/davidchen"
+            }
+          ],
+          "about_section": "Software Engineer with 5 years of backend development experience.",
+          "education": [
+            {
+              "school": "University of Washington",
+              "major": "Computer Science",
+              "gpa": 3.5,
+              "start_year": 2017,
+              "end_year": 2021
+            }
+          ],
+          "relevant_coursework": [
+            "Data Structures",
+            "Web Development",
+            "Database Systems"
+          ],
+          "experience": [
+            {
+              "company": "StartupXYZ",
+              "title": "Backend Engineer",
+              "location": "Seattle, WA",
+              "description": "Developed backend services using Python and Flask\nWorked with PostgreSQL for data persistence\nDeployed applications on AWS EC2 and RDS\nWrote unit tests and participated in code reviews",
+              "start_date": "2021-08",
+              "end_date": "Present"
+            },
+            {
+              "company": "Tech Internship",
+              "title": "Software Engineering Intern",
+              "location": "Redmond, WA",
+              "description": "Built internal tools using Python\nLearned about REST API design and implementation\nWorked with SQL databases",
+              "start_date": "2020-06",
+              "end_date": "2020-08"
+            }
+          ],
+          "projects": [
+            {
+              "name": "Personal Blog Platform",
+              "description": "Built using Python/Flask with PostgreSQL backend and deployed on AWS",
+              "link": "https://github.com/davidchen/blog",
+              "start_date": "2022",
+              "end_date": "2022"
+            }
+          ],
+          "skills": [
+            "Python",
+            "PostgreSQL",
+            "AWS",
+            "Flask",
+            "REST APIs",
+            "Git",
+            "SQL",
+            "Docker",
+            "Linux"
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "MEDIUM MATCH",
+        "score_min": 20,
+        "score_max": 40,
+        "rank": 4
+      },
+      "rationale": "Expected MEDIUM (rank 4, band 20-40). Matches: Go, PostgreSQL, Redis, gRPC, distributed microservices, ~4 yrs experience. Gaps: missing Python, Kubernetes, AWS/GCP cloud infra, Kafka, event-driven architecture, and observability (Datadog/Prometheus); limited leadership/mentoring evidence and below JD's 5+ years. Tolerance band/rank; JD skill extraction is non-deterministic."
+    },
+    {
+      "id": "jessica_park",
+      "input": {
+        "resume": {
+          "name": "Jessica Park",
+          "email": "jessica.park@email.com",
+          "phone": "+1 (555) 555-0404",
+          "is_us_citizen": true,
+          "links": [
+            {
+              "type": "Portfolio",
+              "url": "https://jessicapark.dev"
+            }
+          ],
+          "about_section": "Full-stack developer with focus on backend APIs and database design.",
+          "education": [
+            {
+              "school": "Arizona State University",
+              "major": "Information Systems",
+              "gpa": 3.4,
+              "start_year": 2018,
+              "end_year": 2022
+            }
+          ],
+          "relevant_coursework": [
+            "Web Development",
+            "Database Management"
+          ],
+          "experience": [
+            {
+              "company": "WebDev Agency",
+              "title": "Full-Stack Developer",
+              "location": "Phoenix, AZ",
+              "description": "Built web applications using Node.js and MongoDB\nDeveloped REST APIs for client projects\nImplemented authentication and authorization systems\nWorked with React for frontend development",
+              "start_date": "2022-06",
+              "end_date": "Present"
+            },
+            {
+              "company": "Freelance",
+              "title": "Web Developer",
+              "location": "Remote",
+              "description": "Created websites for small businesses\nUsed WordPress and custom PHP development\nManaged MySQL databases",
+              "start_date": "2021",
+              "end_date": "2022"
+            }
+          ],
+          "projects": [
+            {
+              "name": "Task Management App",
+              "description": "Built with Node.js, Express, and MongoDB",
+              "link": "https://github.com/jpark/taskapp",
+              "start_date": "2023",
+              "end_date": "2023"
+            }
+          ],
+          "skills": [
+            "Node.js",
+            "JavaScript",
+            "MongoDB",
+            "Express",
+            "React",
+            "REST APIs",
+            "MySQL",
+            "HTML",
+            "CSS",
+            "Git"
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "LOW MATCH",
+        "score_min": 8,
+        "score_max": 24,
+        "rank": 5
+      },
+      "rationale": "Expected LOW (rank 5, band 8-24). Matches: Python (partial), SQL exposure, ~2 yrs actual professional experience by dates (2023-07 to 2024-12/2025). Gaps: missing Go, PostgreSQL/Redis depth, Kubernetes, AWS/GCP, Kafka, gRPC, event-driven/distributed systems, observability, and leadership. NOTE: resume claims '5 years of experience' but dates support ~2 yrs; scoring uses dates/content signals, so this inflates self-report but not computed experience. Tolerance band/rank; JD skill extraction is non-deterministic."
+    },
+    {
+      "id": "emily_thompson",
+      "input": {
+        "resume": {
+          "name": "Emily Thompson",
+          "email": "emily.thompson@email.com",
+          "phone": "+1 (555) 555-0505",
+          "is_us_citizen": true,
+          "links": [
+            {
+              "type": "Portfolio",
+              "url": "https://emilythompson.design"
+            }
+          ],
+          "about_section": "Frontend Developer specializing in React and modern JavaScript frameworks.",
+          "education": [
+            {
+              "school": "New York University",
+              "major": "Digital Media",
+              "gpa": 3.6,
+              "start_year": 2019,
+              "end_year": 2023
+            }
+          ],
+          "relevant_coursework": [
+            "Web Design",
+            "Interactive Media",
+            "User Experience Design"
+          ],
+          "experience": [
+            {
+              "company": "Design Studio Co",
+              "title": "Frontend Developer",
+              "location": "New York, NY",
+              "description": "Built responsive web interfaces using React and TypeScript\nImplemented component libraries with Storybook\nWorked with designers to create pixel-perfect UIs\nOptimized frontend performance and accessibility",
+              "start_date": "2023-07",
+              "end_date": "Present"
+            },
+            {
+              "company": "Marketing Agency",
+              "title": "Junior Frontend Developer",
+              "location": "Brooklyn, NY",
+              "description": "Created landing pages using HTML, CSS, and JavaScript\nIntegrated with WordPress CMS\nImplemented Google Analytics tracking",
+              "start_date": "2023-01",
+              "end_date": "2023-06"
+            }
+          ],
+          "projects": [
+            {
+              "name": "Portfolio Website",
+              "description": "Built with React, Next.js, and Tailwind CSS",
+              "link": "https://emilythompson.design",
+              "start_date": "2023",
+              "end_date": "2023"
+            },
+            {
+              "name": "E-commerce UI Kit",
+              "description": "Reusable React components for online stores",
+              "link": "https://github.com/ethompson/ecommerce-ui",
+              "start_date": "2024",
+              "end_date": "2024"
+            }
+          ],
+          "skills": [
+            "React",
+            "TypeScript",
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "Tailwind CSS",
+            "Next.js",
+            "Figma",
+            "Git",
+            "Webpack",
+            "Responsive Design"
+          ],
+          "certifications": [
+            {
+              "name": "React Developer Certification",
+              "issuer": "Scrimba",
+              "date": "2023"
+            }
+          ]
+        },
+        "job_description": "We are hiring a Staff Backend Engineer to lead our platform team. Requirements: 5+ years of experience building distributed systems, expert-level Python and Go, deep knowledge of PostgreSQL and Redis, experience with Kubernetes and cloud infrastructure (AWS or GCP), proven track record of leading technical projects and mentoring engineers. Nice to have: experience with event-driven architecture, Kafka, gRPC, and observability tools (Datadog, Prometheus). You will own the design and implementation of our core platform services, drive technical decisions, and help scale our systems to support 10x growth."
+      },
+      "expected": {
+        "match_label": "VERY LOW MATCH",
+        "score_min": 3,
+        "score_max": 18,
+        "rank": 6
+      },
+      "rationale": "Expected VERY LOW (rank 6, band 3-18). Matches: minimal (generic software engineering only); ~4 yrs experience but in unrelated frontend/mobile domain. Gaps: missing Python, Go, PostgreSQL, Redis, Kubernetes, AWS/GCP, Kafka, gRPC, event-driven/distributed systems, observability, and backend/platform leadership. Role/skill domain mismatch is the primary reason for low score. Tolerance band/rank; JD skill extraction is non-deterministic."
+    }
+  ]
+}
