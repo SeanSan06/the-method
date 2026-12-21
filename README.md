@@ -86,7 +86,10 @@ the-method/
 ├── docker-compose.yml
 ├── README.md
 └── test-prompts/
-    └── test.txt
+    ├── analyze_cases.json
+    ├── cover_letter_cases.json
+    ├── README.md
+    └── validate_fixtures.py
 ```
 
 
