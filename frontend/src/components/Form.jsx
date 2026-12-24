@@ -728,7 +728,7 @@ function Form() {
                 {generatedResume && (
                 <>
                     <hr />
-                    <ResumePreview resume={generatedResume.resume} />
+                    <ResumePreview resume={generatedResume} />
                 </>
                 )}
         </div>
