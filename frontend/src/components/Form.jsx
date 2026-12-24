@@ -1,6 +1,8 @@
 import { useState } from "react";             // Usestates needed to store JSON content
 import ResumePreview from "./ResumePreview";  // This function creates/formats the resume
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+
 /* 
 Overview(Function WIP):
     UI: This function generates the UI for the entire form with questions and input boxes.
@@ -80,7 +82,7 @@ function Form() {
         };
 
         try {
-            const response = await fetch("http://localhost:8000/llm/generate-resume", {
+            const response = await fetch(`${API_BASE_URL}/llm/generate-resume`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload),
@@ -97,7 +99,7 @@ function Form() {
             setGeneratedResume(data.resume);
         } catch (err) {
             setGeneratedResume(null);
-            setSubmitError("Could not reach the backend. Make sure Docker is running and the API is available at http://localhost:8000.");
+            setSubmitError("Could not reach the backend. Please try again in a moment.");
             console.error("Error submitting resume:", err);
         } finally {
             setIsSubmitting(false);

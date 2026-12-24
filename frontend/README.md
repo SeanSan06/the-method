@@ -124,7 +124,7 @@ To run only the frontend (this service has no `depends_on`, so `db` is not start
 docker compose up --build frontend
 ```
 
-Note: the frontend calls the backend API directly at `http://localhost:8000`, so start the backend too (`docker compose up --build backend`) if you need API features. See the project root README for running the full stack.
+Note: the frontend sends API requests to `/api`, which Vite proxies to the backend (`http://localhost:8000` locally, `http://backend:8000` in Docker). Start the backend too (`docker compose up --build backend`) if you need API features. Set `VITE_API_PROXY_TARGET` to change the proxy destination or `VITE_API_URL` to point at a separate deployed API. See the project root README for running the full stack.
 
 ## Attributions
 Upload icons created by Ilham Fitrotul Hayat - Flaticon
